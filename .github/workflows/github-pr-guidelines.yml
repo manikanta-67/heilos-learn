@@ -1,0 +1,30 @@
+name: GitHub - PR Contribution Guidelines
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+
+permissions: {}
+
+jobs:
+  guidelines:
+    name: PR Guidelines
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts/pr-guidelines
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/github-script@v9.0.0
+        env:
+          MEMBERS_READ_TOKEN: ${{ secrets.MEMBERS_READ_TOKEN }}
+        with:
+          script: |
+            const run = require('./.github/scripts/pr-guidelines/index.js');
+            await run({ github, context, core, getOctokit, membersToken: process.env.MEMBERS_READ_TOKEN });
