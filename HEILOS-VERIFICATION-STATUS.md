@@ -4,6 +4,22 @@ This report records checks run against the integrated repository. It
 distinguishes source-level checks from full workspace setup, service, and
 deployment verification.
 
+## README and public branding verification
+
+- The root README now documents HEILOS Learn, the existing features, setup,
+  configuration, usage, team, limitations, and open-source/legal boundaries
+  without upstream promotional branding or unrelated badges.
+- The team section lists only B. Mokshith Manikanta, K. Anirudh, and S. Hitesh
+  Jain. GitHub Copilot is not listed as a person or human contributor.
+- Verified GitHub profile links are used for the three team members. No
+  unverified Instagram, LinkedIn, X, Discord, YouTube, or other social profile
+  URLs were added.
+- Public navigation and footer content no longer link to upstream forums,
+  news, radio, podcast, donation, alumni, mobile-app, or promotional pages.
+- The HEILOS Learn landing metadata and English public copy were updated. The
+  BSD license, copyright notice, and upstream package identifiers remain
+  unchanged.
+
 ## Integration and source integrity
 
 - The supplied `HEILOS-TECH-Global-Hackathon-Edition.zip` passed `unzip -t`.
@@ -23,11 +39,11 @@ deployment verification.
 
 - Runtime: Node.js **26.13.0** and pnpm **12.26.0** (invoked through
   `npm exec`); dependencies installed with `--frozen-lockfile`.
-- Learning Sprint Studio model and React tests: **17 passed**.
-- Header and SEO tests: **18 passed**.
-- Client TypeScript type-check: passed.
+- Focused Learning Sprint Studio, landing-page, header, footer, and SEO suites:
+  **42 tests passed**.
+- Prettier formatting: passed for all changed public-facing and documentation
+  files.
 - Planner stylesheet Stylelint check: passed.
-- Prettier check for changed source, configuration, and documentation: passed.
 - A local `.env` was created from the checked-in sample for setup attempts. It
   is Git-ignored and contains only the supplied template values; it is not
   included in repository changes.
@@ -41,6 +57,10 @@ deployment verification.
   mock data was created.
 - Full `pnpm lint`, `pnpm test`, and `pnpm build` were not completed because
   their Turbo tasks depend on the same client setup prerequisite.
+- Client-wide TypeScript checking was blocked by missing compiled
+  `@freecodecamp/curriculum` exports and
+  `@freecodecamp/challenge-builder/build` output until the complete workspace
+  setup has been run.
 - The targeted Oxlint executable panicked in its native worker allocator,
   including when run on a single file with one worker. Type checking,
   Prettier, Stylelint, and tests provide the available source checks, but this

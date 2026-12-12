@@ -1,208 +1,166 @@
 # HEILOS Learn
 
-> A developer learning platform from HEILOS.TECH, built on the freeCodeCamp
-> open-source project.
+HEILOS Learn is a developer learning platform from HEILOS.TECH. It combines an
+interactive, project-based coding curriculum with practical local-first study
+tools that help learners plan and maintain consistent practice.
 
-[![first-timers-only Friendly](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://www.firsttimersonly.com/)
-[![Discord](https://img.shields.io/discord/692816967895220344?logo=discord&label=Discord&color=5865F2)](https://discord.gg/PRyKn3Vbay)
-[![LFX Active Contributors](https://insights.linuxfoundation.org/api/badge/active-contributors?project=freecodecamp&repos=https://github.com/freeCodeCamp/freeCodeCamp)](https://insights.linuxfoundation.org/project/freecodecamp/repository/freecodecamp-freecodecamp)
+## Features
 
-HEILOS Learn brings a focused, local-first study planning tool alongside the
-existing interactive coding curriculum. This repository is a HEILOS.TECH
-customization of [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp):
-the original application, curriculum, account system, certifications, and
-services remain the foundation. HEILOS.TECH does not claim authorship of the
-upstream code, curriculum, certifications, or nonprofit organization.
+- Interactive HTML, CSS, JavaScript, Python, database, front-end, back-end,
+  and machine-learning coursework.
+- Responsive curriculum navigation, coding editors, quizzes, projects, exams,
+  and certification workflows.
+- Authentication, user profiles, learning progress, and existing application
+  integrations.
+- **Learning Sprint Studio** at `/study-planner`:
+  - 15-, 25-, 50-, and 90-minute focus timers.
+  - Study task creation, topics, target dates, filtering, completion, and
+    removal.
+  - Configurable weekly study goals.
+  - Seven-day activity summaries, streaks, and active-day totals.
+  - Recent completed-session history.
+  - Browser-local personal notes.
+  - Validated JSON backup export and restore.
+- Responsive, accessible interfaces and automatic browser-light/dark theme
+  support.
 
-**Official contact:** [heilos.service.tech@gmail.com](mailto:heilos.service.tech@gmail.com)
+The Learning Sprint Studio stores its data in browser `localStorage`. It does
+not sync study plans to an account or change challenge progress,
+certifications, or existing learning records.
 
-For instructions to run the existing application locally, see [HEILOS-LOCAL-SETUP.md](HEILOS-LOCAL-SETUP.md).
-See [HEILOS-VERIFICATION-STATUS.md](HEILOS-VERIFICATION-STATUS.md) for static checks and runtime verification limitations.
+## Technology
 
-## Table of Contents
+- React 18 and Gatsby 5
+- TypeScript
+- Fastify 5 and Prisma
+- MongoDB
+- Redux Toolkit and Redux Saga
+- pnpm workspaces and Turborepo
+- Vitest and Playwright
 
-- [About HEILOS.TECH](#about-heilostech)
-- [What HEILOS Learn does](#what-heilos-learn-does)
-- [HEILOS.TECH team](#heilostech-team)
-- [About the upstream freeCodeCamp project](#about-the-upstream-freecodecamp-project)
-- [Certifications](#certifications)
-- [The Learning Platform](#the-learning-platform)
-- [HEILOS.TECH Learning Tools](#heilostech-learning-tools)
-- [Architecture and Development](#architecture-and-development)
-- [Known limitations](#known-limitations)
-- [Reporting Bugs and Issues](#reporting-bugs-and-issues)
-- [Reporting Security Issues and Responsible Disclosure](#reporting-security-issues-and-responsible-disclosure)
-- [Contributing](#contributing)
-- [License](#license)
+HEILOS Learn preserves the existing application architecture and integration
+boundaries. It does not replace the backend or introduce a second database.
 
-## About HEILOS.TECH
+## Installation
 
-HEILOS.TECH is the brand used for this customized distribution of the upstream freeCodeCamp project. References below to freeCodeCamp, its learning resources, community, certifications, nonprofit status, and services describe the original upstream project unless explicitly stated otherwise.
+### Requirements
 
-## What HEILOS Learn does
+- Node.js 26 or newer
+- pnpm 12.26 or newer
+- Docker Desktop or Docker Engine with Compose
+- Git
 
-Self-paced developer education can be difficult to organize into consistent,
-manageable study sessions. HEILOS Learn keeps the existing freeCodeCamp
-curriculum and adds the **Learning Sprint Studio** as a practical companion
-for planning what to study, focusing on a task, and reviewing personal study
-habits.
+The Dev Container is the recommended setup. Docker Compose provides the
+development application services and local database topology.
 
-The application includes the upstream interactive coding challenges,
-full-stack curriculum, authentication, certification workflows, and backend
-services. The HEILOS-specific Studio adds a focus timer, study tasks and topics,
-weekly goals, seven-day progress summaries, a recent-session history, personal
-notes, and validated JSON backup and restore. Studio data stays in the current
-browser; it is separate from signed-in account progress and official challenge
-or certification records.
+### Dev Container setup
 
-### Technology
+1. Clone the repository:
 
-The repository retains the upstream architecture: React, Gatsby, and
-TypeScript for the client; Fastify and Prisma for the API; MongoDB for the
-existing data layer; and pnpm workspaces with Turborepo. Vitest and Playwright
-support automated testing. HEILOS Learn does not replace these services with a
-new backend or mock integrations.
+   ```bash
+   git clone https://github.com/manikanta-67/heilos-learn.git
+   cd heilos-learn
+   ```
 
-### Quick start
+2. Open the repository root in VS Code.
+3. Install the **Dev Containers** extension.
+4. Run **Dev Containers: Reopen in Container**.
+5. Confirm the container versions:
 
-Use the [local setup guide](HEILOS-LOCAL-SETUP.md) for the supported
-Dev Container workflow and service requirements. The project requires Node.js
-26+ and pnpm 12+; a local development environment also needs the configured
-MongoDB replica-set service and Mailpit. The guide documents the development
-login and external-service credential limitations. Do not use production
-credentials for local development.
+   ```bash
+   node --version
+   pnpm --version
+   ```
 
-For focused Studio instructions, see
-[Learning Sprint Studio](docs/HEILOS-STUDY-PLANNER.md). For a reproducible
-presentation, see the [hackathon demonstration guide](docs/HEILOS-HACKATHON-DEMO.md).
+6. Start the application:
 
-## HEILOS.TECH team
+   ```bash
+   pnpm run develop
+   ```
 
-- **Founder:** [B. Mokshith Manikanta](https://github.com/manikanta-67)
-- **Collaborator:** [S. Hitesh Jain](https://github.com/hiteshjain-67)
+The development client is available at `http://localhost:8000`. The API uses
+port `3000`, and Mailpit is available at `http://localhost:8025` when enabled
+by the Compose configuration.
 
-These roles identify the team responsible for this HEILOS.TECH customization; they do not imply authorship of the original upstream code.
+### Host setup
 
-## About the upstream freeCodeCamp project
+For an equivalent host setup, provide a local MongoDB replica-set service and
+Mailpit instance, then run:
 
-[freeCodeCamp.org](https://www.freecodecamp.org) is the upstream project's public learning community. It is run by a [donor-supported 501(c)(3) charity](https://www.freecodecamp.org/donate) to help millions of busy adults transition into tech. The project reports that its community has helped more than 100,000 people get their first developer job.
+```bash
+test -f .env || cp sample.env .env
+pnpm install --frozen-lockfile
+pnpm seed
+pnpm run develop
+```
 
-The upstream full-stack web development and machine learning curriculum is free and self-paced, with thousands of interactive coding challenges.
+Do not seed or migrate a production database during local setup.
 
-### Certifications
+## Configuration
 
-freeCodeCamp.org offers several free developer certifications that make up the [Full-Stack Developer Curriculum](https://www.freecodecamp.org/learn/full-stack-developer-v9/):
+`sample.env` is the canonical environment template. `.env.example` must remain
+an exact byte-for-byte copy of `sample.env`. Copy `sample.env` to `.env` only
+when local setup requires it. Never commit `.env`, credentials, access tokens,
+database connection strings, or other secrets.
 
-- [Responsive Web Design](https://www.freecodecamp.org/learn/responsive-web-design-v9/)
-- [JavaScript](https://www.freecodecamp.org/learn/javascript-v9/)
-- [Front-End Development Libraries](https://www.freecodecamp.org/learn/front-end-development-libraries-v9/)
-- [Python](https://www.freecodecamp.org/learn/python-v9/)
-- [Relational Databases](https://www.freecodecamp.org/learn/relational-databases-v9/)
-- [Back-End Development and APIs](https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/)
+The supplied templates contain placeholders for external services. Features
+that depend on Auth0, Stripe, PayPal, Algolia, Sentry, GrowthBook, Patreon,
+email, or other providers require valid development configuration. No live
+credentials or production integrations are included in this repository.
 
-Each of these certifications involves completing interactive lessons, workshops, labs, reviews, and quizzes. Throughout the certification, you'll need to complete 5 required projects to qualify for the exam. Once you pass the exam, then you can claim the certification.
+## Usage
 
-freeCodeCamp.org also offers free language certifications designed around internationally recognized proficiency levels:
+- Open `/learn` to browse the curriculum and coding challenges.
+- Open `/study-planner` to manage tasks, run focus sessions, set a weekly goal,
+  review progress, and write notes.
+- Use **Export backup** in the Learning Sprint Studio to download a JSON copy.
+- Use **Import backup** to validate and restore a previously exported planner.
+- Complete a focus timer to add a session to the local history. Pausing or
+  resetting does not add a session.
 
-- [A2 English for Developers (Beta)](https://www.freecodecamp.org/learn/a2-english-for-developers/)
-- [B1 English for Developers (Beta)](https://www.freecodecamp.org/learn/b1-english-for-developers/)
-- [A1 Professional Spanish (Beta)](https://www.freecodecamp.org/learn/a1-professional-spanish/)
-- [A1 Professional Chinese (Beta)](https://www.freecodecamp.org/learn/a1-professional-chinese/)
+## Development and verification
 
-Each of these certifications is organized into modules, with sections for warm-ups, lessons, practice exercises, review pages, and quizzes to ensure you fully grasp the material before progressing to the next module. You'll need to complete all of the quizzes in order to qualify for the exam at the end of the certification.
+```bash
+pnpm verify:heilos-protection
+pnpm test-client
+pnpm lint
+pnpm test
+pnpm build
+```
 
-Once you've earned a certification, you will always have it. You will always be able to link to it from your LinkedIn or resume. And when your prospective employers or freelance clients click that link, they'll see a verified certification specific to you.
+Additional documentation:
 
-The one exception to this is if we discover violations of our [Academic Honesty Policy](https://www.freecodecamp.org/news/academic-honesty-policy/). When we catch people unambiguously plagiarizing (submitting other people's code or projects as their own without citation), we do what all rigorous institutions of learning should do - we revoke their certifications and ban those people.
-
-In addition, to help prepare for job interviews, freeCodeCamp.org includes The Odin Project (freeCodeCamp Remix), Coding Interview Prep, Project Euler, and Rosetta Code.
-
-A free, professional Foundational C# with Microsoft Certification is also available.
-
-### The Learning Platform
-
-The upstream project runs at [freeCodeCamp.org](https://www.freecodecamp.org). A HEILOS.TECH deployment is a separate customized instance and must be configured for its own hosting environment.
-
-### HEILOS.TECH Learning Tools
-
-This distribution adds the **Learning Sprint Studio** at [`/study-planner`](docs/HEILOS-STUDY-PLANNER.md). It provides a browser-local focus timer, study task list, weekly learning goal, seven-day study summary, personal notes, and validated JSON backup/restore. Planner data remains in the current browser and does not change official freeCodeCamp challenge progress, account data, or certifications.
-
-See the [hackathon demonstration guide](docs/HEILOS-HACKATHON-DEMO.md) for a reproducible walkthrough.
-
-### Architecture and Development
-
-- [Architecture overview](docs/HEILOS-ARCHITECTURE.md)
-- [Security notes](docs/HEILOS-SECURITY.md)
-- [Deployment guidance](docs/HEILOS-DEPLOYMENT.md)
-- [Contributor guide](CONTRIBUTING.md)
-- [Local setup instructions](HEILOS-LOCAL-SETUP.md)
+- [Architecture](docs/HEILOS-ARCHITECTURE.md)
+- [Learning Sprint Studio](docs/HEILOS-STUDY-PLANNER.md)
+- [Local setup](HEILOS-LOCAL-SETUP.md)
+- [Security](docs/HEILOS-SECURITY.md)
+- [Deployment](docs/HEILOS-DEPLOYMENT.md)
+- [Contributing](CONTRIBUTING.md)
 - [Verification status](HEILOS-VERIFICATION-STATUS.md)
-- [Protected-source integrity check](heilos/verify-protected-files.mjs)
+
+## Our Team
+
+- **Founder & Project Lead:** [B. Mokshith Manikanta](https://github.com/manikanta-67)
+- **Project Collaborator:** [K. Anirudh](https://github.com/andykthebest-cmyk)
+- **Project Collaborator:** [S. Hitesh Jain](https://github.com/hiteshjain-67)
 
 ## Known limitations
 
-- Study tasks, notes, goals, and session history are stored in browser
-  localStorage, not synced to an account or another device. Export a backup
-  before clearing browser data or switching browsers.
-- This repository is source code, not a deployed service. A HEILOS Learn
-  deployment requires its own approved hosting, domain, and development or
-  production service configuration.
-- External integrations that require credentials cannot be verified with the
-  placeholder values in the environment templates.
-- The project inherits the upstream licensing, operational requirements, and
-  development service topology; see the linked setup and architecture guides.
+- The Learning Sprint Studio is local to the current browser profile and device;
+  it is not account-synchronized.
+- Clearing browser data removes the planner unless a JSON backup was exported.
+- This repository is source code, not a provisioned production deployment.
+- Live external integrations can only be verified with authorized development
+  configuration and appropriate local services.
+- Submodule content for optional curriculum and editor repositories may need
+  initialization in a separate checkout.
 
-The upstream freeCodeCamp community also has:
+## Open-source foundation and legal notices
 
-- A [forum](https://forum.freecodecamp.org) where you can usually get programming help or project feedback within hours.
-- A [YouTube channel](https://youtube.com/freecodecamp) with free courses on Python, SQL, Android, and a wide variety of other technologies.
-- A [technical publication](https://www.freecodecamp.org/news) with thousands of programming tutorials and articles about mathematics and computer science.
-- A [Discord server](https://discord.gg/Z7Fm39aNtZ) where you can hang out and talk with developers and people who are learning to code.
+HEILOS Learn is built by customizing an existing BSD-licensed open-source
+learning platform. HEILOS.TECH does not claim authorship of third-party source,
+curriculum content, certificates, or upstream organizations.
 
-> #### [Join the community here](https://www.freecodecamp.org/signin).
-
-### Reporting Bugs and Issues
-
-If you think you've found a bug, first read the [how to report a bug](https://forum.freecodecamp.org/t/how-to-report-a-bug/19543) article and follow its instructions.
-
-If you're confident it's a new bug and have confirmed that someone else is facing the same issue, go ahead and create a new GitHub issue. Be sure to include as much information as possible so we can reproduce the bug.
-
-### Reporting Security Issues and Responsible Disclosure
-
-We appreciate responsible disclosure of vulnerabilities that might impact the integrity of our platforms and users.
-
-> #### [Read our security policy and follow these steps to report a vulnerability](https://contribute.freecodecamp.org/security/).
-
-### Contributing
-
-The upstream freeCodeCamp.org community is possible thanks to thousands of kind volunteers. Contributions to the original project should follow the upstream contribution process linked below.
-
-> #### [Please follow these steps to contribute](https://contribute.freecodecamp.org).
-
-Recent Contributions:
-
-![Live summary of recent repository activity: contributions in the last 30 days, issue open/close ratio, pull requests opened, and pushes, each compared to the previous month. Below are bar charts of issues, pull requests, and pushes over time, and a list of top contributors.](https://repobeats.axiom.co/api/embed/89be0a1a1c8f641c54f9234a7423e7755352c746.svg 'Repobeats analytics image')
-
-### License
-
-Copyright © 2014 freeCodeCamp.org
-
-The content of this repository is bound by the following licenses:
-
-- The computer software is licensed under the [BSD-3-Clause](LICENSE.md) license.
-- The learning resources in the [`/curriculum`](/curriculum) directory including their subdirectories therein are copyright © 2014 freeCodeCamp.org
-
----
-
-### Sponsors
-
-These organizations have supported our non-profit through grants:
-
-<div align="center">
-  <a href="https://www.vultr.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/vultr_logo__on-dark.png">
-      <img alt="Vultr" src=".github/assets/vultr_logo__on-white.png" width="480">
-    </picture>
-  </a>
-</div>
+The `LICENSE.md` file and copyright notices from the original project remain
+part of this repository. Redistribution and reuse must continue to comply with
+the applicable BSD license and preserve required notices.

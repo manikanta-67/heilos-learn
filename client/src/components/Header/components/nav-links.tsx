@@ -1,21 +1,14 @@
-import {
-  faCheckSquare,
-  faSquare,
-  faExternalLinkAlt
-} from '@fortawesome/free-solid-svg-icons';
+import { faCheckSquare, faSquare } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 import { useTranslation, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { createSelector } from 'reselect';
-import envData from '../../../../config/env.json';
 import { openSignoutModal, toggleTheme } from '../../../redux/actions';
 import { Link } from '../../helpers';
 import { LocalStorageThemes } from '../../../redux/types';
 import { themeSelector } from '../../../redux/selectors';
 import SupporterBadge from '../../../assets/icons/supporter-badge';
-
-const { radioLocation } = envData;
 
 export interface NavLinksProps {
   displayMenu: boolean;
@@ -192,72 +185,6 @@ function NavLinks({
           </li>
         </>
       )}
-      <li key='forum' className='nav-line'>
-        <Link
-          className='nav-link nav-link-flex'
-          external={true}
-          onKeyDown={handleMenuKeyDown}
-          sameTab={false}
-          to={t('links:nav.forum')}
-        >
-          <span>{t('buttons.forum')}</span>
-          <span className='sr-only'>, {t('aria.opens-new-window')}</span>
-
-          <FontAwesomeIcon icon={faExternalLinkAlt} />
-        </Link>
-      </li>
-      <li key='news'>
-        <Link
-          className='nav-link nav-link-flex'
-          external={true}
-          onKeyDown={handleMenuKeyDown}
-          sameTab={false}
-          to={t('links:nav.news')}
-        >
-          <span>{t('buttons.news')}</span>
-          <span className='sr-only'>, {t('aria.opens-new-window')}</span>
-          <FontAwesomeIcon icon={faExternalLinkAlt} />
-        </Link>
-      </li>
-      <li key='radio'>
-        <Link
-          className='nav-link nav-link-flex'
-          external={true}
-          onKeyDown={handleMenuKeyDown}
-          sameTab={false}
-          to={radioLocation}
-        >
-          <span>{t('buttons.radio')}</span>
-          <span className='sr-only'>, {t('aria.opens-new-window')}</span>
-          <FontAwesomeIcon icon={faExternalLinkAlt} />
-        </Link>
-      </li>
-      <li key='contribute'>
-        <Link
-          className='nav-link nav-link-flex'
-          external={true}
-          onKeyDown={handleMenuKeyDown}
-          sameTab={false}
-          to={t('links:nav.contribute')}
-        >
-          <span>{t('buttons.contribute')}</span>
-          <span className='sr-only'>, {t('aria.opens-new-window')}</span>
-          <FontAwesomeIcon icon={faExternalLinkAlt} />
-        </Link>
-      </li>
-      <li key='podcast'>
-        <Link
-          className='nav-link nav-link-flex'
-          external={true}
-          onKeyDown={handleMenuKeyDown}
-          sameTab={false}
-          to={t('links:nav.podcast')}
-        >
-          <span>{t('buttons.podcast')}</span>
-          <span className='sr-only'>, {t('aria.opens-new-window')}</span>
-          <FontAwesomeIcon icon={faExternalLinkAlt} />
-        </Link>
-      </li>
       <li className='nav-line' key='theme'>
         <button
           aria-pressed={theme === LocalStorageThemes.Dark}

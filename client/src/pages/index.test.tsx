@@ -126,9 +126,6 @@ describe('IndexPage', () => {
         name: translations.landing['big-heading-1-b']
       })
     ).toBeInTheDocument();
-    expect(
-      screen.getByTestId('testimonials-section-header')
-    ).toBeInTheDocument();
     expect(screen.queryByTestId('landing-top-big-cta')).not.toBeInTheDocument();
     expect(screen.queryByTestId('landing-google-cta')).not.toBeInTheDocument();
     expect(growthBookMocks.getFeatureValue).not.toHaveBeenCalled();
@@ -148,9 +145,6 @@ describe('IndexPage', () => {
       screen.getByText(translations.landing['advance-career'])
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/freeCodeCamp graduates work in companies such as/)
-    ).toBeInTheDocument();
-    expect(
       screen.getByAltText(translations.landing['hero-img-alt'])
     ).toBeInTheDocument();
     expect(
@@ -160,29 +154,6 @@ describe('IndexPage', () => {
       })
     ).toBeInTheDocument();
     expect(screen.getAllByTestId('landing-page-description')).toHaveLength(4);
-
-    /* oxlint-disable testing-library/no-node-access */
-    expect(
-      screen.getByTestId('brand-logo-container').querySelectorAll('svg')
-    ).toHaveLength(5);
-    /* oxlint-enable testing-library/no-node-access */
-
-    expect(screen.getByTestId('testimonials-section-header')).toHaveTextContent(
-      translations.landing.testimonials.heading
-    );
-    expect(screen.getAllByTestId('testimonial-card')).toHaveLength(3);
-    expect(
-      screen.getAllByTestId('testimonials-endorser-image-container')
-    ).toHaveLength(3);
-    expect(
-      screen.getAllByTestId('testimonials-endorser-location')
-    ).toHaveLength(3);
-    expect(
-      screen.getAllByTestId('testimonials-endorser-occupation')
-    ).toHaveLength(3);
-    expect(
-      screen.getAllByTestId('testimonials-endorser-testimony')
-    ).toHaveLength(3);
 
     expect(screen.getAllByTestId('landing-page-faq')).toHaveLength(9);
   });
@@ -229,7 +200,7 @@ describe('IndexPage', () => {
       screen.getAllByRole('link', {
         name: translations.buttons['logged-in-cta-btn']
       })
-    ).toHaveLength(4);
+    ).toHaveLength(3);
     expect(
       screen.getByRole('link', { name: translations.landing.benefits.cta })
     ).toBeInTheDocument();
@@ -253,6 +224,6 @@ describe('IndexPage', () => {
       screen.getAllByRole('link', {
         name: translations.buttons['logged-in-cta-btn']
       })
-    ).toHaveLength(3);
+    ).toHaveLength(2);
   });
 });

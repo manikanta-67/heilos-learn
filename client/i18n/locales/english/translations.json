@@ -17,7 +17,7 @@
     "claim-cert": "Claim Certification",
     "save-progress": "Save Progress",
     "accepted-honesty": "You have agreed to our Academic Honesty Policy.",
-    "agree-honesty": "I agree to freeCodeCamp's Academic Honesty Policy.",
+    "agree-honesty": "I agree to the HEILOS Learn Academic Honesty Policy.",
     "save-portfolio": "Save this portfolio item",
     "remove-portfolio": "Remove this portfolio item",
     "add-portfolio": "Add a new portfolio Item",
@@ -42,7 +42,7 @@
     "exam-app": "Exam App",
     "go-to-supporters": "Go to Supporters Page",
     "update-settings": "Update my account settings",
-    "sign-me-out": "Sign me out of freeCodeCamp",
+    "sign-me-out": "Sign me out of HEILOS Learn",
     "flag-user": "Flag This User's Account for Abuse",
     "current-challenge": "Go to current challenge",
     "try-again": "Try again",
@@ -161,14 +161,14 @@
     "big-heading-1-b": "Build Your Skills for Free.",
     "big-heading-3": "Earn certifications.",
     "advance-career": "Advance your career by learning in-demand skills in Programming, DevOps, Cybersecurity, AI Engineering, and English for Developers.",
-    "h2-heading": "More than <strong>100,000</strong> freeCodeCamp.org graduates have gotten <strong>jobs</strong> at tech companies including:",
-    "graduates-work": "More than <strong>100,000</strong> freeCodeCamp graduates work in companies such as",
-    "hero-img-description": "freeCodeCamp students at a local study group in South Korea.",
+    "h2-heading": "Practice practical developer skills with HEILOS Learn:",
+    "graduates-work": "Build a practical developer study plan with HEILOS Learn",
+    "hero-img-description": "Learners studying developer skills together.",
     "hero-img-alt": "A group of people, including a White man, a Black woman, and an Asian woman, gathered around a laptop.",
-    "hero-img-uis": "A group of screenshots showing the freeCodeCamp editor interface on both a mobile and desktop device and a certification.",
+    "hero-img-uis": "Screenshots showing the HEILOS Learn curriculum and study tools.",
     "as-seen-in": "As seen in:",
     "testimonials": {
-      "heading": "Here is what our alumni say about freeCodeCamp:",
+      "heading": "HEILOS Learn learning experience:",
       "shawn": {
         "img-alt": "Shawn Wang, a young-looking Asian man, smiling for a selfie with a snow-capped mountain in the background.",
         "location": "<strong>Shawn Wang</strong> in Singapore",
@@ -189,23 +189,23 @@
       }
     },
     "benefits": {
-      "heading": "Why learn with freeCodeCamp:",
+      "heading": "Why learn with HEILOS Learn:",
       "list": [
         {
-          "title": "Large Community",
-          "description": "Join our vibrant  learning community of students, alumni, and educators."
+          "title": "Flexible Learning",
+          "description": "Study at your own pace with structured coursework and practical exercises."
         },
         {
-          "title": "Free Education",
-          "description": "Learn from our charity and save money on your education. This is made possible by the generous support of our monthly donors."
+          "title": "Project-Based Practice",
+          "description": "Build knowledge through lessons, coding challenges, and hands-on projects."
         },
         {
-          "title": "Extensive Certifications",
-          "description": "Earn industry-recognized, verifiable certifications in high-demand technologies."
+          "title": "Progress Tracking",
+          "description": "Organize study tasks and review focus sessions with the Learning Sprint Studio."
         },
         {
           "title": "Comprehensive Curriculum",
-          "description": "Enhance your technical skills with our linear, world-class, project-based curriculum."
+          "description": "Learn programming concepts through a structured, full-stack curriculum."
         }
       ],
       "cta": "Start Learning Now (it's free)"
@@ -229,28 +229,28 @@
     "faq": "Frequently asked questions:",
     "faqs": [
       {
-        "question": "What exactly is freeCodeCamp?",
+        "question": "What is HEILOS Learn?",
         "answer": [
-          "freeCodeCamp is a community of people from all around the world who are learning to code together. We're a 501(c)(3) public charity."
+          "HEILOS Learn is a developer learning platform that combines coding coursework with local-first study planning tools."
         ]
       },
       {
-        "question": "How will freeCodeCamp help me learn to code?",
+        "question": "How does HEILOS Learn help me learn to code?",
         "answer": [
           "You will learn to code by building dozens of projects, step-by-step, right in your browser, code editor, or mobile app.",
           "You will also earn free verified certifications along the way."
         ]
       },
       {
-        "question": "Is freeCodeCamp really free?",
+        "question": "Can I study at my own pace?",
         "answer": [
-          "Yes. Every aspect of freeCodeCamp is 100% free. The courses, the projects, and even the certifications."
+          "Yes. The curriculum is designed for self-paced learning, and the Learning Sprint Studio helps organize individual study sessions."
         ]
       },
       {
-        "question": "Can freeCodeCamp help me get a job as a software developer?",
+        "question": "What skills can I practice?",
         "answer": [
-          "Yes. Every year, thousands of people who join the freeCodeCamp community get their first software developer job."
+          "You can practice HTML, CSS, JavaScript, Python, Git, SQL, application development, data structures, and algorithms."
         ]
       },
       {
@@ -260,15 +260,15 @@
         ]
       },
       {
-        "question": "How long does it take to learn all this?",
+        "question": "How long does it take to learn these skills?",
         "answer": [
-          "freeCodeCamp is self-paced. Realistically, it may take several years of practicing coding to learn these skills well enough to get a job as a software engineer. Don't quit school or your day job until you feel ready."
+          "Learning time varies with prior experience and the time you practice. HEILOS Learn is self-paced, so you can set a goal and progress in manageable sessions."
         ]
       },
       {
         "question": "How do I get started?",
         "answer": [
-          "If you're a beginner, you should start at the beginning of the freeCodeCamp core curriculum. If you're more advanced, we still recommend starting at the beginning, but you can skip to whatever area you wish."
+          "Beginners can start with the first available lessons. Learners with experience can select another course or return to a topic in the curriculum."
         ]
       },
       {
@@ -278,9 +278,9 @@
         ]
       },
       {
-        "question": "I don't see [name of tool] in the freeCodeCamp core curriculum.",
+        "question": "How can I organize my study plan?",
         "answer": [
-          "Aside from the freeCodeCamp core curriculum, We have thousands of free, full-length books, courses, and programming tutorials. We almost certainly teach whatever programming tools you want to learn. Just use the search bar."
+          "Open the Learning Sprint Studio to add tasks, select a focus duration, set a weekly goal, record completed sessions, and keep personal notes."
         ]
       }
     ]
@@ -504,9 +504,9 @@
     }
   },
   "footer": {
-    "tax-exempt-status": "freeCodeCamp is a donor-supported tax-exempt 501(c)(3) charitable organization (United States Federal Tax Identification Number: 82-0779546).",
-    "mission-statement": "Our mission: to help people learn to code for free. We accomplish this by creating thousands of videos, articles, and interactive coding lessons - all freely available to the public.",
-    "donation-initiatives": "Donations to freeCodeCamp go toward our education initiatives, and help pay for servers, services, and staff.",
+    "tax-exempt-status": "HEILOS Learn provides developer learning tools and study planning features.",
+    "mission-statement": "Build practical software development skills through structured learning and focused practice.",
+    "donation-initiatives": "Project support and maintenance are managed by the HEILOS.TECH project team.",
     "donate-text": "You can <1>make a tax-deductible donation here</1>.",
     "trending-guides": "Trending Guides",
     "mobile-app": "Mobile App",
@@ -819,7 +819,7 @@
     }
   },
   "donate": {
-    "title": "Support our charity",
+    "title": "Support HEILOS Learn",
     "processing": "We are processing your donation.",
     "confirming": "Confirming Your Donation",
     "confirming-body": "Thank you for your donation. We are waiting for PayPal to confirm your payment. Refresh your browser shortly to see your donor status.",
@@ -829,7 +829,7 @@
     "thank-you-continued": "Thank you for your continued support",
     "success-card-update": "Your card has been updated successfully.",
     "additional": "You can make an additional one-time donation of any amount using this link: <0>{{url}}</0>",
-    "help-more": "Help Our Charity Do More",
+    "help-more": "Support HEILOS Learn",
     "error": "Something went wrong with your donation.",
     "error-card-update": "Something went wrong with updating your card.",
     "error-2": "Something is not right. Please contact donors@freecodecamp.org",

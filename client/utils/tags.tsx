@@ -4,9 +4,6 @@ import React from 'react';
 import { isMathJaxAllowed, mathJaxSrc } from '../src/utils/math-jax';
 
 export function getheadTagComponents(): JSX.Element[] {
-  const socialImage =
-    'https://cdn.freecodecamp.org/platform/universal/fcc_meta_1920X1080-indigo.png';
-
   const headTags = [
     <meta
       content='HEILOS Learn | HEILOS.TECH'
@@ -18,16 +15,10 @@ export function getheadTagComponents(): JSX.Element[] {
       key='og:description'
       name='og:description'
     />,
-    <meta content={socialImage} key='og:image' property='og:image' />,
     <meta
       content='summary_large_image'
       key='twitter:card'
       name='twitter:card'
-    />,
-    <meta
-      content={socialImage}
-      key='twitter:image:src'
-      name='twitter:image:src'
     />,
     <meta
       content='HEILOS Learn | HEILOS.TECH'

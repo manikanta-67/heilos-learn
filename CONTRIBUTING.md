@@ -3,6 +3,12 @@
 Thank you for helping improve HEILOS Learn, a HEILOS.TECH customization of the
 upstream freeCodeCamp project.
 
+## Project team
+
+- **Founder & Project Lead:** [B. Mokshith Manikanta](https://github.com/manikanta-67)
+- **Project Collaborator:** [K. Anirudh](https://github.com/andykthebest-cmyk)
+- **Project Collaborator:** [S. Hitesh Jain](https://github.com/hiteshjain-67)
+
 ## Contribution boundaries
 
 There are two distinct contribution paths:

@@ -6,7 +6,6 @@ import SEO from '../components/seo';
 import { userFetchStateSelector } from '../redux/selectors';
 import type { UserFetchState } from '../redux/prop-types';
 import LandingTop from '../components/landing/components/landing-top';
-import Testimonials from '../components/landing/components/testimonials';
 import Certifications from '../components/landing/components/certifications';
 import LandingCatalog from '../components/landing/components/landing-catalog';
 import Faq from '../components/landing/components/faq';
@@ -23,7 +22,6 @@ const Landing = ({ isReady }: { isReady: boolean }) => (
   >
     <LandingTop isReady={isReady} />
     <Benefits />
-    <Testimonials />
     <Certifications />
     <LandingCatalog />
     <Faq />

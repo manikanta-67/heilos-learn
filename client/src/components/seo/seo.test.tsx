@@ -91,9 +91,10 @@ describe('<SEO />', () => {
       expect(item.name).toBeTruthy();
       expect(item.description).toBeTruthy();
       expect(item.provider['@type']).toBe('Organization');
-      expect(item.provider.name).toBe('freeCodeCamp');
-      expect(item.provider.sameAs).toBe('https://freecodecamp.org');
-      expect(item.provider.nonprofitStatus).toBe('Nonprofit501c3');
+      expect(item.provider.name).toBe('HEILOS.TECH');
+      expect(item.provider.sameAs).toBe(
+        'https://github.com/manikanta-67/heilos-learn'
+      );
     });
   });
 });
